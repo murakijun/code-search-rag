@@ -9,12 +9,12 @@ const OPENAI_BATCH_SIZE = 100;
  */
 async function embedWithGemini(texts: string[], apiKey: string): Promise<number[][]> {
   const requests = texts.map(text => ({
-    model: 'models/text-embedding-004',
+    model: 'models/gemini-embedding-001',
     content: { parts: [{ text }] },
   }));
 
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:batchEmbedContents?key=${apiKey}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents?key=${apiKey}`,
     {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
